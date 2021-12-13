@@ -1,7 +1,15 @@
 // index.js
 // 获取应用实例
 const app = getApp()
-
+const bluetoothDetail = {
+  inputValue: '',
+  deviceId: '',
+  services: '',
+  notify: '',
+  write: '',
+  returnValue: '',
+  returnValueS: ''
+}
 Page({
   data: {
     motto: 'Hello World',
@@ -23,12 +31,6 @@ Page({
         canIUseGetUserProfile: true
       })
     }
-    wx.startBluetoothDevicesDiscovery({
-     services:['0000ff00-0000-1000-8000-00805f9b34fb'],
-     success(res){
-       console.log(res)
-     }
-    })
   },
   getUserProfile(e) {
     // 推荐使用wx.getUserProfile获取用户信息，开发者每次通过该接口获取用户个人信息均需用户确认，开发者妥善保管用户快速填写的头像昵称，避免重复弹窗
@@ -43,12 +45,33 @@ Page({
       }
     })
   },
-  getUserInfo(e) {
-    // 不推荐使用getUserInfo获取用户信息，预计自2021年4月13日起，getUserInfo将不再弹出弹窗，并直接返回匿名的用户个人信息
-    console.log(e)
-    this.setData({
-      userInfo: e.detail.userInfo,
-      hasUserInfo: true
+  goBlueTooth() {
+    wx.getSystemInfo({
+      success(res) {
+        let gps = res.locationEnabled;
+        if (!gps) {
+          wx.showModal({
+            title: '请打开GPS定位',
+            content: '不打开GPS定位，可能无法搜索到蓝牙设备',
+            showCancel: false
+          })
+        } else {
+          wx.openBluetoothAdapter({
+            success: function (res) {
+              wx.navigateTo({
+                url: '../bind/index',
+              })
+            },
+            fail: function (res) {
+              wx.showModal({
+                title: '请开启蓝牙',
+                content: '请先开启蓝牙后再进行设备绑定',
+                showCancel: false
+              })
+            }
+          })
+        }
+      }
     })
   }
 })

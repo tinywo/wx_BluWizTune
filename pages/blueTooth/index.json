@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "van-steps": "../../components/steps/index",
+    "van-icon": "../../components/icon/index",
+    "van-button": "../../components/button/index"
+  }
+}

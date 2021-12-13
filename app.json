@@ -1,13 +1,14 @@
 {
-  "pages":[
+  "pages":[        
+    "pages/bind/index",
     "pages/index/index",
-    "pages/blueTooth/blueTooth",
+    "pages/blueTooth/index",    
     "pages/logs/logs"
   ],
   "window":{
     "backgroundTextStyle":"light",
     "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "Weixin",
+    "navigationBarTitleText": "设备配对",
     "navigationBarTextStyle":"black"
   },
   "style": "v2",

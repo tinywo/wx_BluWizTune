@@ -1,0 +1,16 @@
+<view class="page">
+  <van-steps steps="{{ steps }}" active="{{ active }}" />
+  <view style="text-align: center;margin-top: 100px;" wx:if="{{!showConfig}}">
+    <view style="padding:5px 0;">没有找到您的设备?</view>
+    <van-button plain type="primary" bindtap="scanCode">扫码连接</van-button>
+    <view style="margin-top: 10px;">
+      <van-button plain type="info" bindtap="searchBluetooth">重新搜索</van-button>
+    </view>
+  </view>
+  <view style="text-align: center;position: absolute;bottom: 30px;width: 100%;" wx:if="{{showConfig}}">
+    <image src="../../public/assets/yx.png" style="width: 150px;height: 130px;" />
+    <view style="padding: 5px 0;">
+      <van-button type="info">开始配置</van-button>
+    </view>
+  </view>
+</view>
