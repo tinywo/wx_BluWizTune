@@ -22,7 +22,13 @@ function ab2hex(buffer) {
 
 Page({
   data: {
-    devices: [],
+    devices: [{
+      deviceId: '31321',
+      name: '小度音箱'
+    },{
+      deviceId: '31321',
+      name: '小度音箱'
+    }],
     connected: false,
     chs: [],
     steps: [{
