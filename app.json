@@ -1,7 +1,7 @@
 {
   "pages": [
-    "pages/bind/index",
     "pages/index/index",
+    "pages/bind/index",
     "pages/blueTooth/index",
     "pages/logs/logs"
   ],

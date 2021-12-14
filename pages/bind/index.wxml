@@ -42,7 +42,7 @@
     <view style="text-align: center;margin-top: 20px;">
       <view style="padding:5px 0;">没有找到您的WiFi?</view>
       <view style="margin-top: 10px;">
-        <van-button plain type="info" bindtap="startSearch">重新搜索</van-button>
+        <van-button plain type="info" bindtap="restartGetWifi">重新搜索</van-button>
       </view>
     </view>
     <view style="padding-top: 10px;">
@@ -64,6 +64,7 @@
         </view>
       </scroll-view>
     </view>
+    <!--
     <view>
       <view class="connected_info">
         <view>
@@ -79,6 +80,7 @@
         </view>
       </view>
     </view>
+    -->
   </view>
   <view wx:if="{{active===2}}">
     <view>2</view>

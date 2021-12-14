@@ -22,13 +22,7 @@ function ab2hex(buffer) {
 
 Page({
   data: {
-    devices: [{
-      deviceId: '31321',
-      name: '小度音箱'
-    }, {
-      deviceId: '31321',
-      name: '小度音箱'
-    }],
+    devices: [],
     connected: false,
     chs: [],
     steps: [{
@@ -44,22 +38,10 @@ Page({
         desc: '未完成',
       }
     ],
-    active: 1,
-    wifiList: [{
-      SSID: "Redmi_291C",
-      BSSID: "8c:de:f9:eb:9f:83",
-      secure: true
-    }, {
-      SSID: "Redmi_291C",
-      BSSID: "8c:de:f9:eb:9f:83",
-      secure: true
-    }, {
-      SSID: "Redmi_291C",
-      BSSID: "8c:de:f9:eb:9f:83",
-      secure: true
-    }],
+    active: 0,
+    wifiList: [],
     ssid: '爷不让你用WiFi',
-    show: true,
+    show: false,
     password: ''
   },
   onLoad: function (options) {
@@ -116,6 +98,7 @@ Page({
   },
   onBluetoothDeviceFound() {
     wx.onBluetoothDeviceFound((res) => {
+      console.log(res.devices)
       res.devices.forEach(device => {
         if (!device.name && !device.localName) {
           return
@@ -144,7 +127,21 @@ Page({
           //connected: true,
           name,
           deviceId,
+          steps: [{
+              text: '选择设备',
+              desc: '已完成',
+            },
+            {
+              text: '配置网络',
+              desc: '进行中',
+            },
+            {
+              text: '配置完成',
+              desc: '未完成',
+            }
+          ]
         })
+        this.startSearch();
         this.getBLEDeviceServices(deviceId)
       }
     })
@@ -249,33 +246,10 @@ Page({
     wx.closeBluetoothAdapter()
     this._discoveryStarted = false
   },
-  // 获取WiFi列表
-  getWifi() {
-    this.setData({
-      ssid: []
-    })
-    wx.startWifi({
-      success: () => {
-        wx.onGetWifiList((result) => {
-          console.log(result.wifiList)
-          const wifiList = result.wifiList
-            .sort((a, b) => b.signalStrength - a.signalStrength).map(wifi => {
-              const strength = Math.ceil(wifi.signalStrength * 4)
-              // SSID 不为空
-              if (wifi.SSID !== '' && this.wifiList.include(wifi.SSID)) {
-                return Object.assign(wifi.SSID, {
-                  strength
-                })
-              }
-            })
-          console.log(wifiList);
-        })
-      },
-    })
-  },
+  // 重新获取WiFi列表
   restartGetWifi() {
-    wx.stopWifi();
-    this.getWifi();
+    this.stopSearch();
+    this.startSearch();
   },
   startSearch() {
     this.setData({
@@ -349,30 +323,15 @@ Page({
   chooseWifi(e) {
     const ds = e.currentTarget.dataset
     this.setData({
-      ssid: ds.deviceSsid
+      ssid: ds.deviceSsid,
+      show: true
     })
-    //const deviceId = ds.deviceId
-    //const name = ds.name
-    /*
-    wx.createBLEConnection({
-      deviceId,
-      success: (res) => {
-        this.setData({
-          active: 1,
-          //connected: true,
-          name,
-          deviceId,
-        })
-        this.getBLEDeviceServices(deviceId)
-      }
-    })
-    this.stopBluetoothDevicesDiscovery()
-    */
-    console.log(ds)
   },
   // 更改WiFi密码
   changeWifiPassword(event) {
-    console.log(event.detail)
+    this.setData({
+      password: event.detail
+    })
   },
   // 关闭弹框
   onClose() {
