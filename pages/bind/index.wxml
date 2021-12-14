@@ -48,8 +48,27 @@
     <view style="text-align: center;margin-top: 20px;">
       <view style="padding:5px 0;">没有找到您的WiFi?</view>
       <view style="margin-top: 10px;">
-        <van-button plain type="info" bindtap="getWifi">重新搜索</van-button>
+        <van-button plain type="info" bindtap="startSearch">重新搜索</van-button>
       </view>
+    </view>
+    <view style="padding-top: 10px;">
+      <scroll-view class="device_list" scroll-y scroll-with-animation>
+        <view wx:for="{{wifiList}}" wx:key="index" data-device-ssid="{{item.SSID}}" bindtap="chooseWifi" style="display: flex;flex-direction: column;" hover-class="device_item_hover">
+          <view style="padding:5px 25px 0;">
+            <view style="display: flex;flex-direction: row;border-bottom: 1rpx #eee solid;">
+              <view style="flex:1 3 15%;text-align: center;">
+                <van-icon name="../../public/assets/wifi.png" size="26px"></van-icon>
+              </view>
+              <view style="flex:1 3 55%;text-align: left;">
+                {{item.SSID}}
+              </view>
+              <view style="flex:1 3 30%;text-align: center;">
+                <van-icon name="../../public/assets/{{item.secure?'safe':'unsafe'}}.png" size="26px"></van-icon>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
     </view>
     <view>
       <view class="connected_info">

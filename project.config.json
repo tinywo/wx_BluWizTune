@@ -46,8 +46,8 @@
     },
     "compileType": "miniprogram",
     "libVersion": "2.19.4",
-    "appid": "wx96c7e712ce05707c",
-    "projectname": "miniprogram-1",
+    "appid": "wx8f23e028823964db",
+    "projectname": "设备配对",
     "debugOptions": {
         "hidedInDevtools": []
     },

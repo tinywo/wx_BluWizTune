@@ -45,10 +45,26 @@ Page({
       }
     ],
     active: 1,
-    wifiList: []
+    wifiList: [{
+      SSID: "Redmi_291C",
+      BSSID: "8c:de:f9:eb:9f:83",
+      secure: true
+    }, {
+      SSID: "Redmi_291C",
+      BSSID: "8c:de:f9:eb:9f:83",
+      secure: true
+    }, {
+      SSID: "Redmi_291C",
+      BSSID: "8c:de:f9:eb:9f:83",
+      secure: true
+    }],
+    ssid: []
   },
   onLoad: function (options) {
     this.openBluetoothAdapter();
+  },
+  onUnload() {
+    this.stopSearch();
   },
   openBluetoothAdapter() {
     wx.openBluetoothAdapter({
@@ -123,7 +139,7 @@ Page({
       success: (res) => {
         this.setData({
           active: 1,
-          connected: true,
+          //connected: true,
           name,
           deviceId,
         })
@@ -233,6 +249,9 @@ Page({
   },
   // 获取WiFi列表
   getWifi() {
+    this.setData({
+      ssid: []
+    })
     wx.startWifi({
       success: () => {
         wx.onGetWifiList((result) => {
@@ -240,9 +259,12 @@ Page({
           const wifiList = result.wifiList
             .sort((a, b) => b.signalStrength - a.signalStrength).map(wifi => {
               const strength = Math.ceil(wifi.signalStrength * 4)
-              return Object.assign(wifi, {
-                strength
-              })
+              // SSID 不为空
+              if (wifi.SSID !== '' && this.wifiList.include(wifi.SSID)) {
+                return Object.assign(wifi.SSID, {
+                  strength
+                })
+              }
             })
           console.log(wifiList);
         })
@@ -252,5 +274,95 @@ Page({
   restartGetWifi() {
     wx.stopWifi();
     this.getWifi();
-  }
+  },
+  startSearch() {
+    this.setData({
+      ssid: []
+    })
+    const getWifiList = () => {
+      wx.getWifiList({
+        success: (res) => {
+          wx.onGetWifiList((res) => {
+            console.log(res.wifiList)
+            const wifiList = res.wifiList
+              .sort((a, b) => b.signalStrength - a.signalStrength)
+              .map(wifi => {
+                const strength = Math.ceil(wifi.signalStrength * 4)
+                if (wifi.SSID !== '') {
+                  return Object.assign(wifi, {
+                    strength
+                  })
+                }
+              })
+            this.setData({
+              wifiList
+            })
+          })
+        },
+        fail(err) {
+          console.error(err);
+        }
+      })
+    }
+
+    const startWifi = () => {
+      wx.startWifi({
+        success: getWifiList,
+        fail(err) {
+          console.error(err);
+        }
+      })
+    }
+
+    wx.getSystemInfo({
+      success(res) {
+        const isIOS = res.platform === 'ios'
+        if (isIOS) {
+          wx.showModal({
+            title: '提示',
+            content: '由于系统限制，iOS用户请手动进入系统WiFi页面，然后返回小程序。',
+            showCancel: false,
+            success() {
+              startWifi()
+            }
+          })
+          return
+        }
+        startWifi()
+      }
+    })
+
+  },
+  stopSearch() {
+    wx.stopWifi({
+      success(res) {
+        console.log(res);
+      },
+      fail(err) {
+        console.error(err);
+      }
+    })
+  },
+  // 选择WiFi
+  chooseWifi(e) {
+    const ds = e.currentTarget.dataset
+    //const deviceId = ds.deviceId
+    //const name = ds.name
+    /*
+    wx.createBLEConnection({
+      deviceId,
+      success: (res) => {
+        this.setData({
+          active: 1,
+          //connected: true,
+          name,
+          deviceId,
+        })
+        this.getBLEDeviceServices(deviceId)
+      }
+    })
+    this.stopBluetoothDevicesDiscovery()
+    */
+    console.log(ds)
+  },
 })
