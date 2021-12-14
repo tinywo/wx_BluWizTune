@@ -1,16 +1,21 @@
 {
-  "pages":[        
+  "pages": [
     "pages/bind/index",
     "pages/index/index",
-    "pages/blueTooth/index",    
+    "pages/blueTooth/index",
     "pages/logs/logs"
   ],
-  "window":{
-    "backgroundTextStyle":"light",
+  "window": {
+    "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#fff",
     "navigationBarTitleText": "设备配对",
-    "navigationBarTextStyle":"black"
+    "navigationBarTextStyle": "black"
   },
   "style": "v2",
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "请点击确认"
+    }
+  }
 }

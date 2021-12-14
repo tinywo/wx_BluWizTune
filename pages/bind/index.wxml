@@ -1,58 +1,67 @@
 <view class="page">
   <van-steps steps="{{ steps }}" active="{{ active }}" />
-  <view style="text-align: center;margin-top: 20px;" wx:if="{{!showConfig}}">
-    <view style="padding:5px 0;">没有找到您的设备?</view>
-    <van-button plain type="primary" bindtap="scanCode">扫码连接</van-button>
-    <view style="margin-top: 10px;">
-      <van-button plain type="info" bindtap="openBluetoothAdapter">重新搜索</van-button>
+  <view wx:if="{{active===0}}">
+    <view style="text-align: center;margin-top: 20px;">
+      <view style="padding:5px 0;">没有找到您的设备?</view>
+      <van-button plain type="primary" bindtap="scanCode">扫码连接</van-button>
+      <view style="margin-top: 10px;">
+        <van-button plain type="info" bindtap="openBluetoothAdapter">重新搜索</van-button>
+      </view>
     </view>
-  </view>
-  <wxs module="utils">
-    module.exports.max = function (n1, n2) {
-      return Math.max(n1, n2)
-    }
-    module.exports.len = function (arr) {
-      arr = arr || []
-      return arr.length
-    }
-  </wxs>
-  <!--
+    <wxs module="utils">
+      module.exports.max = function (n1, n2) {
+        return Math.max(n1, n2)
+      }
+      module.exports.len = function (arr) {
+        arr = arr || []
+        return arr.length
+      }
+    </wxs>
+    <!--
   <button bindtap="openBluetoothAdapter">开始扫描</button>
   <button bindtap="stopBluetoothDevicesDiscovery">停止扫描</button>
   <button bindtap="closeBluetoothAdapter">结束流程</button>
   -->
-  <view class="devices_summary">已发现 {{devices.length}} 台音箱设备：</view>
-  <scroll-view class="device_list" scroll-y scroll-with-animation>
-    <view wx:for="{{devices}}" wx:key="index" data-device-id="{{item.deviceId}}" data-name="{{item.name || item.localName}}" bindtap="createBLEConnection" class="device_item" hover-class="device_item_hover">
-      <view style="display: flex;flex-direction: row;">
-        <view style="flex:1 2 50%;text-align: center;">
-          <image src="../../public/assets/yx.png" style="width: 140px;height: 120px;" />
+    <view class="devices_summary">已发现 {{devices.length}} 台音箱设备：</view>
+    <scroll-view class="device_list" scroll-y scroll-with-animation>
+      <view wx:for="{{devices}}" wx:key="index" data-device-id="{{item.deviceId}}" data-name="{{item.name || item.localName}}" bindtap="createBLEConnection" class="device_item" hover-class="device_item_hover">
+        <view style="display: flex;flex-direction: row;">
+          <view style="flex:1 2 50%;text-align: center;">
+            <image src="../../public/assets/yx.png" style="width: 140px;height: 120px;" />
+          </view>
+          <view style="flex:1 2 50%;text-align: center;">
+            <view style="font-size: 16px; color: #333;padding-top: 14px;font-weight: 600;">{{item.name}}</view>
+            <view style="padding-top: 10px;color: #c3c3c3;font-size: 12px;font-weight: 100;">小度智能音箱内部测试版</view>
+            <view style="padding-top:10px;color: #1989fa;font-size: 14px;">设备未绑定</view>
+          </view>
         </view>
-        <view style="flex:1 2 50%;text-align: center;">
-          <view style="font-size: 16px; color: #333;padding-top: 14px;font-weight: 600;">{{item.name}}</view>
-          <view style="padding-top: 10px;color: #c3c3c3;font-size: 12px;font-weight: 100;">小度智能音箱内部测试版</view>
-          <view style="padding-top:10px;color: #1989fa;font-size: 14px;">设备未绑定</view>
-        </view>
-      </view>
-      <!--
+        <!--
       <view style="font-size: 16px; color: #333;">{{item.name}}</view>
       <view style="font-size: 10px">信号强度: {{item.RSSI}}dBm ({{utils.max(0, item.RSSI + 100)}}%)</view>
       <view style="font-size: 10px">UUID: {{item.deviceId}}</view>
       <view style="font-size: 10px">Service数量: {{utils.len(item.advertisServiceUUIDs)}}</view>
       -->
-    </view>
-  </scroll-view>
-</view>
-<view class="connected_info" wx:if="{{connected}}">
-  <view>
-    <text>已连接到 {{name}}</text>
-    <view class="operation">
-      <button wx:if="{{canWrite}}" size="mini" bindtap="writeBLECharacteristicValue">写数据</button>
-      <button size="mini" bindtap="closeBLEConnection">断开连接</button>
+      </view>
+    </scroll-view>
+  </view>
+  <view wx:if="{{active===1}}">
+    <view>
+      <view class="connected_info">
+        <view>
+          <text>已连接到 {{name}}</text>
+          <view class="operation">
+            <button wx:if="{{canWrite}}" size="mini" bindtap="writeBLECharacteristicValue">写数据</button>
+            <button size="mini" bindtap="closeBLEConnection">断开连接</button>
+          </view>
+        </view>
+        <view wx:for="{{chs}}" wx:key="index" style="font-size: 12px; margin-top: 10px;">
+          <view>特性UUID: {{item.uuid}}</view>
+          <view>特性值: {{item.value}}</view>
+        </view>
+      </view>
     </view>
   </view>
-  <view wx:for="{{chs}}" wx:key="index" style="font-size: 12px; margin-top: 10px;">
-    <view>特性UUID: {{item.uuid}}</view>
-    <view>特性值: {{item.value}}</view>
+  <view wx:if="{{active===2}}">
+    <view>2</view>
   </view>
 </view>

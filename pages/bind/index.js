@@ -25,7 +25,7 @@ Page({
     devices: [{
       deviceId: '31321',
       name: '小度音箱'
-    },{
+    }, {
       deviceId: '31321',
       name: '小度音箱'
     }],
@@ -44,7 +44,8 @@ Page({
         desc: '未完成',
       }
     ],
-    active: 0,
+    active: 1,
+    wifiList: []
   },
   onLoad: function (options) {
     this.openBluetoothAdapter();
@@ -121,6 +122,7 @@ Page({
       deviceId,
       success: (res) => {
         this.setData({
+          active: 1,
           connected: true,
           name,
           deviceId,
