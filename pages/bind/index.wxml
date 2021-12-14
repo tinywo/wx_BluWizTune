@@ -35,12 +35,6 @@
             <view style="padding-top:10px;color: #1989fa;font-size: 14px;">设备未绑定</view>
           </view>
         </view>
-        <!--
-      <view style="font-size: 16px; color: #333;">{{item.name}}</view>
-      <view style="font-size: 10px">信号强度: {{item.RSSI}}dBm ({{utils.max(0, item.RSSI + 100)}}%)</view>
-      <view style="font-size: 10px">UUID: {{item.deviceId}}</view>
-      <view style="font-size: 10px">Service数量: {{utils.len(item.advertisServiceUUIDs)}}</view>
-      -->
       </view>
     </scroll-view>
   </view>
@@ -90,3 +84,9 @@
     <view>2</view>
   </view>
 </view>
+<van-dialog use-slot title="请输入WiFi密码" show="{{ show }}" show-cancel-button confirm-button-open-type="writeBLECharacteristicValue" bind:close="onClose" bind:writeBLECharacteristicValue="writeBLECharacteristicValue">
+  <van-cell-group>
+    <van-field label="WiFi" readonly value="{{ssid}}" />
+    <van-field label="密码" value="{{password}}" bind:change="changeWifiPassword" />
+  </van-cell-group>
+</van-dialog>

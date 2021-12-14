@@ -58,7 +58,9 @@ Page({
       BSSID: "8c:de:f9:eb:9f:83",
       secure: true
     }],
-    ssid: []
+    ssid: '爷不让你用WiFi',
+    show: true,
+    password: ''
   },
   onLoad: function (options) {
     this.openBluetoothAdapter();
@@ -346,6 +348,9 @@ Page({
   // 选择WiFi
   chooseWifi(e) {
     const ds = e.currentTarget.dataset
+    this.setData({
+      ssid: ds.deviceSsid
+    })
     //const deviceId = ds.deviceId
     //const name = ds.name
     /*
@@ -365,4 +370,16 @@ Page({
     */
     console.log(ds)
   },
+  // 更改WiFi密码
+  changeWifiPassword(event) {
+    console.log(event.detail)
+  },
+  // 关闭弹框
+  onClose() {
+    this.setData({
+      show: false,
+      ssid: '',
+      password: ''
+    })
+  }
 })
