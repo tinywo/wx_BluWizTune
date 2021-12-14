@@ -231,4 +231,26 @@ Page({
     wx.closeBluetoothAdapter()
     this._discoveryStarted = false
   },
+  // 获取WiFi列表
+  getWifi() {
+    wx.startWifi({
+      success: () => {
+        wx.onGetWifiList((result) => {
+          console.log(result.wifiList)
+          const wifiList = result.wifiList
+            .sort((a, b) => b.signalStrength - a.signalStrength).map(wifi => {
+              const strength = Math.ceil(wifi.signalStrength * 4)
+              return Object.assign(wifi, {
+                strength
+              })
+            })
+          console.log(wifiList);
+        })
+      },
+    })
+  },
+  restartGetWifi() {
+    wx.stopWifi();
+    this.getWifi();
+  }
 })

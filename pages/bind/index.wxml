@@ -45,6 +45,12 @@
     </scroll-view>
   </view>
   <view wx:if="{{active===1}}">
+    <view style="text-align: center;margin-top: 20px;">
+      <view style="padding:5px 0;">没有找到您的WiFi?</view>
+      <view style="margin-top: 10px;">
+        <van-button plain type="info" bindtap="getWifi">重新搜索</van-button>
+      </view>
+    </view>
     <view>
       <view class="connected_info">
         <view>
