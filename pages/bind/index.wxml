@@ -86,7 +86,7 @@
     <view>2</view>
   </view>
 </view>
-<van-dialog use-slot title="请输入WiFi密码" show="{{ show }}" show-cancel-button confirm-button-open-type="writeBLECharacteristicValue" bind:close="onClose" bind:writeBLECharacteristicValue="writeBLECharacteristicValue">
+<van-dialog use-slot title="请输入WiFi密码" show="{{ show }}" show-cancel-button bind:close="onClose" bind:confirm="writeBLECharacteristicValue">
   <van-cell-group>
     <van-field label="WiFi" readonly value="{{ssid}}" />
     <van-field label="密码" value="{{password}}" bind:change="changeWifiPassword" />
